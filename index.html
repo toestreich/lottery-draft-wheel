@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Football Draft Lottery</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fantasy Football Draft Lottery</h1>
+            <p>Determine your draft order with a lottery system</p>
+        </header>
+
+        <main>
+            <section class="setup-section">
+                <h2>Setup Teams</h2>
+                <div class="team-setup">
+                    <div class="input-group">
+                        <label for="team-count">Number of Teams:</label>
+                        <select id="team-count">
+                            <option value="8">8</option>
+                            <option value="10">10</option>
+                            <option value="12" selected>12</option>
+                            <option value="14">14</option>
+                        </select>
+                    </div>
+                    
+                    <div class="teams-list" id="teams-list">
+                        <!-- Team inputs will be generated here -->
+                    </div>
+
+                    <div class="weighting-options">
+                        <h3>Lottery Weighting</h3>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="weighting" value="linear" checked>
+                                Linear (Equal spacing)
+                            </label>
+                            <label>
+                                <input type="radio" name="weighting" value="logarithmic">
+                                Logarithmic (More weight to worse teams)
+                            </label>
+                        </div>
+                    </div>
+
+                    <button id="start-lottery" class="primary-btn">Start Lottery</button>
+                </div>
+            </section>
+
+            <section class="lottery-section" id="lottery-section" style="display: none;">
+                <div class="lottery-main">
+                    <div class="wheel-container">
+                        <canvas id="lottery-wheel" width="500" height="500"></canvas>
+                        <div class="wheel-pointer"></div>
+                    </div>
+                    
+                    <div class="team-legend" id="team-legend">
+                        <h3>Teams</h3>
+                        <div class="legend-items" id="legend-items">
+                            <!-- Legend items will be populated here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lottery-controls">
+                    <button id="spin-wheel" class="spin-btn">SPIN THE WHEEL</button>
+                    <button id="next-spin" class="primary-btn" style="display: none;">NEXT SPIN</button>
+                    <button id="reset-lottery" class="secondary-btn">Reset</button>
+                </div>
+                
+                <div class="spin-result" id="spin-result" style="display: none;">
+                    <h3>Spin Result</h3>
+                    <div class="winner-announcement" id="winner-announcement"></div>
+                </div>
+            </section>
+
+            <section class="results-section" id="results-section" style="display: none;">
+                <h2>Draft Order Results</h2>
+                <div class="results-list" id="results-list">
+                    <!-- Results will be populated here -->
+                </div>
+                <button id="new-lottery" class="primary-btn">Start New Lottery</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/lottery.js"></script>
+    <script src="js/wheel.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
